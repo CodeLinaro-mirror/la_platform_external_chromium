@@ -47,6 +47,8 @@ namespace base {
 
 namespace stat_hub {
 
+extern const char* kEnabledAppName;
+
 typedef void(* event_cb)(int fd, short event, void* arg);
 
 class StatProcessor {
