@@ -94,7 +94,8 @@ int HttpCache::DefaultBackend::CreateBackend(NetLog* net_log,
   DCHECK_GE(max_bytes_, 0);
   (*stat_db_path) = NULL;
   if (type_ == net::DISK_CACHE) {
-    (*stat_db_path) = new FilePath(path_);
+    std::string dataPath = "/data/data/";
+    (*stat_db_path) = new FilePath(dataPath + stat_hub::kEnabledAppName + "/databases");
   }
   return disk_cache::CreateCacheBackend(type_, path_, max_bytes_, true,
                                         thread_, net_log, backend, callback);
