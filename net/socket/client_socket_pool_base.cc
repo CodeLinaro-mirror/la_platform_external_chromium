@@ -405,9 +405,15 @@ int ClientSocketPoolBaseHelper::RequestSocketInternal(
 
   if (!preconnecting) {
       std::string url;
-      url.append("http://");
+      const int ssl_sockets_groupname_prefix_length_ = 4;
+      if (0 == group_name.compare(0, ssl_sockets_groupname_prefix_length_ , "ssl/")) {
+        url.append("https://");
+      }else {
+        url.append("http://");
+      }
       url.append(group_name);
       GURL gurl = GURL(url);
+
       ObserveConnections(network_session_, gurl);
   }
 
