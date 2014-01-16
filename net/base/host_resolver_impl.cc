@@ -950,11 +950,6 @@ HostResolverImpl::HostResolverImpl(
   if (NULL==net_notification_messageloop_)  {
       net_notification_messageloop_ = MessageLoop::current();
   }
-  //add this class as observer for NetworkChangeNotifier
-  if (net_notification_messageloop_)  {
-      net_notification_messageloop_->PostTask(FROM_HERE,
-              NewRunnableFunction( &NetworkChangeNotifier::AddIPAddressObserver,this));
-  }
 }
 
 HostResolverImpl::~HostResolverImpl() {
@@ -967,11 +962,6 @@ HostResolverImpl::~HostResolverImpl() {
   // In case we are being deleted during the processing of a callback.
   if (cur_completing_job_)
     cur_completing_job_->Cancel();
-
-  if (net_notification_messageloop_)  {
-      net_notification_messageloop_->PostTask(FROM_HERE,
-              NewRunnableFunction( &NetworkChangeNotifier::RemoveIPAddressObserver,this));
-  }
 
   // Delete the job pools.
   for (size_t i = 0u; i < arraysize(job_pools_); ++i)
